@@ -390,9 +390,9 @@ export type ServiceBrowseView = 'services' | 'providers';
 export const SERVICE_BROWSE_VIEWS: readonly ServiceBrowseView[] = ['services', 'providers'] as const;
 
 /** mirrors backend/app/Enums/OrderKind.php — a cash-on-delivery order ops fulfil. */
-export type OrderKind = 'food' | 'courier' | 'laundry';
+export type OrderKind = 'food' | 'courier' | 'laundry' | 'gas' | 'moving';
 
-export const ORDER_KINDS: readonly OrderKind[] = ['food', 'courier', 'laundry'] as const;
+export const ORDER_KINDS: readonly OrderKind[] = ['food', 'courier', 'laundry', 'gas', 'moving'] as const;
 
 /**
  * mirrors backend/app/Enums/OrderStatus.php — placed → confirmed → in_progress →
