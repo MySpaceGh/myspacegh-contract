@@ -143,12 +143,13 @@ export type TermsAudience = 'user' | 'facility_owner' | 'service_provider';
  * Backend user roles (Spatie permission roles, see database/seeders/RoleSeeder.php).
  * NOT the same as a UI "role"; these are the authoritative server-side roles.
  */
-export type UserRole = 'user' | 'facility_owner' | 'service_provider' | 'admin';
+export type UserRole = 'user' | 'facility_owner' | 'service_provider' | 'rider' | 'admin';
 
 export const USER_ROLES: readonly UserRole[] = [
   'user',
   'facility_owner',
   'service_provider',
+  'rider',
   'admin',
 ] as const;
 
@@ -433,3 +434,63 @@ export const LAUNDRY_SERVICE_LABELS: Record<LaundryService, string> = {
   dry_cleaning: 'Dry Cleaning & Ironing',
   bedding: 'Bedding & Curtains',
 };
+
+// ---------------------------------------------------------------------------
+// Riders and dispatch (Services app). `rider` accounts are made by admin only.
+// ---------------------------------------------------------------------------
+
+/** mirrors backend/app/Enums/VehicleType.php */
+export type VehicleType = 'motorbike' | 'bicycle' | 'car' | 'tricycle';
+
+export const VEHICLE_TYPES: readonly VehicleType[] = ['motorbike', 'bicycle', 'car', 'tricycle'] as const;
+
+export const VEHICLE_TYPE_LABELS: Record<VehicleType, string> = {
+  motorbike: 'Motorbike',
+  bicycle: 'Bicycle',
+  car: 'Car',
+  tricycle: 'Tricycle (Aboboyaa)',
+};
+
+/** Order kinds a rider can be set up to take (mirrors OrderKind::riderKinds()). */
+export const RIDER_ORDER_KINDS: readonly OrderKind[] = ['food', 'courier', 'gas', 'laundry'] as const;
+
+/**
+ * mirrors backend/app/Enums/DeliveryJobStatus.php — searching → offered (one
+ * rider, 60s) → assigned → completed; `unassigned` = nobody nearby took it.
+ */
+export type DeliveryJobStatus = 'searching' | 'offered' | 'assigned' | 'unassigned' | 'completed' | 'cancelled';
+
+export const DELIVERY_JOB_STATUSES: readonly DeliveryJobStatus[] = [
+  'searching',
+  'offered',
+  'assigned',
+  'unassigned',
+  'completed',
+  'cancelled',
+] as const;
+
+/** mirrors backend/app/Enums/DeliveryLeg.php — laundry has a pickup and a return trip. */
+export type DeliveryLeg = 'single' | 'pickup' | 'return';
+
+/** mirrors backend/app/Enums/DeliveryStopType.php */
+export type DeliveryStopType = 'pickup' | 'station' | 'dropoff';
+
+/** mirrors backend/app/Enums/OfferStatus.php */
+export type OfferStatus = 'pending' | 'accepted' | 'declined' | 'expired' | 'cancelled';
+
+/** mirrors backend/app/Enums/PinSource.php — how the customer set a pin. */
+export type PinSource = 'gps' | 'dragged' | 'search' | 'saved';
+
+export const PIN_SOURCES: readonly PinSource[] = ['gps', 'dragged', 'search', 'saved'] as const;
+
+// ---------------------------------------------------------------------------
+// App updates
+// ---------------------------------------------------------------------------
+
+/**
+ * mirrors backend/app/Enums/AppUpdateMode.php — `partial` is a notice the user
+ * can dismiss, `full` blocks the app until it is updated.
+ */
+export type AppUpdateMode = 'partial' | 'full';
+
+export const APP_UPDATE_MODES: readonly AppUpdateMode[] = ['partial', 'full'] as const;
