@@ -472,6 +472,12 @@ export const DELIVERY_JOB_STATUSES: readonly DeliveryJobStatus[] = [
 /** mirrors backend/app/Enums/DeliveryLeg.php — laundry has a pickup and a return trip. */
 export type DeliveryLeg = 'single' | 'pickup' | 'return';
 
+/** mirrors backend/app/Enums/DeliveryChatMessageKind.php — a rider ↔ customer chat line. */
+export type DeliveryChatMessageKind = 'text' | 'photo' | 'system';
+
+/** mirrors backend/app/Enums/DeliveryChatCloseReason.php */
+export type DeliveryChatCloseReason = 'completed' | 'cancelled' | 'reassigned';
+
 /** mirrors backend/app/Enums/DeliveryStopType.php */
 export type DeliveryStopType = 'pickup' | 'station' | 'dropoff';
 
